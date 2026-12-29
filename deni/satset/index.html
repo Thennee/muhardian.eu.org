@@ -4,140 +4,176 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sat Set Foto ke Drive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0; padding: 20px; background: #0f172a; color: #f8fafc;
-      display: flex; flex-direction: column; align-items: center; min-height: 100vh;
-    }
-    .card {
-      background: #1e293b; padding: 24px; border-radius: 16px;
-      width: 100%; max-width: 420px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-      margin-bottom: 16px;
-    }
-    h1 { font-size: 1.4rem; margin: 0 0 6px; text-align: center; }
-    p.subtitle { font-size: 0.85rem; color: #94a3b8; margin: 0 0 20px; text-align: center; }
-    
-    .form-group { margin-bottom: 14px; text-align: left; }
-    label.field-label {
-      display: block; font-size: 0.8rem; color: #cbd5e1;
-      margin-bottom: 6px; font-weight: 600;
-    }
-    select, input[type="text"] {
-      width: 100%; padding: 12px; border-radius: 10px;
-      border: 1px solid #334155; background: #0f172a; color: #f8fafc;
-      font-size: 0.95rem; outline: none; transition: border-color 0.2s;
-    }
-    select:focus, input[type="text"]:focus { border-color: #3b82f6; }
-
-    .btn-kamera {
-      display: block; width: 100%; padding: 16px; margin-top: 8px;
-      background: #3b82f6; color: white; font-weight: 700; font-size: 1.05rem;
-      border-radius: 12px; cursor: pointer; border: none; text-align: center; transition: 0.2s;
-    }
-    .btn-kamera:active { transform: scale(0.97); background: #2563eb; }
-    input[type="file"] { display: none; }
-
-    #preview {
-      width: 100%; max-height: 260px; object-fit: cover;
-      border-radius: 12px; margin-top: 18px; display: none;
-    }
-    #infoUkuran {
-      font-size: 0.8rem; color: #94a3b8; margin-top: 8px; text-align: center; display: none;
-    }
-    #status {
-      margin-top: 12px; padding: 12px; border-radius: 8px;
-      font-size: 0.88rem; font-weight: 500; text-align: center; display: none;
-    }
-    .loading { background: #334155; color: #facc15; display: block !important; }
-    .success { background: #064e3b; color: #6ee7b7; display: block !important; }
-    .error   { background: #7f1d1d; color: #fca5a5; display: block !important; }
-    .link-drive { color: #93c5fd; text-decoration: underline; display: block; margin-top: 6px; }
-
-    /* Gaya untuk Kartu Riwayat Upload */
-    .history-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px;
-    }
-    .history-header h2 { font-size: 1rem; margin: 0; color: #e2e8f0; }
-    .btn-clear {
-      background: transparent; border: 1px solid #475569; color: #94a3b8;
-      padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;
-    }
-    .btn-clear:hover { color: #f87171; border-color: #f87171; }
-    .history-list { list-style: none; padding: 0; margin: 0; }
-    .history-item {
-      background: #0f172a; padding: 12px; border-radius: 10px;
-      margin-bottom: 10px; border: 1px solid #334155;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .history-item:last-child { margin-bottom: 0; }
-    .history-info { overflow: hidden; }
-    .history-name {
-      font-size: 0.85rem; font-weight: 600; color: #f1f5f9;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .history-meta { font-size: 0.75rem; color: #94a3b8; margin-top: 3px; }
-    .history-link {
-      flex-shrink: 0; background: #1e40af; color: #dbeafe;
-      text-decoration: none; font-size: 0.78rem; font-weight: 600;
-      padding: 6px 12px; border-radius: 8px;
-    }
-    .history-link:hover { background: #2563eb; }
-    .history-empty {
-      font-size: 0.85rem; color: #64748b; text-align: center; margin: 8px 0;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
   </style>
 </head>
-<body>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
 
-  <!-- Kartu Utama -->
-  <div class="card">
-    <h1>⚡ Sat Set Upload</h1>
-    <p class="subtitle">Auto kompres &amp; langsung rapih di folder Google Drive.</p>
-
-    <div class="form-group">
-      <label for="kategori" class="field-label">Kategori Folder</label>
-      <select id="kategori">
-        <option value="Struk & Nota">Struk &amp; Nota</option>
-        <option value="Dokumen">Dokumen</option>
-        <option value="Dokumentasi Kerja">Dokumentasi Kerja</option>
-        <option value="Lainnya">Lainnya</option>
-      </select>
+  <!-- ==================== HALAMAN LOGIN ==================== -->
+  <div id="loginView" class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600/20 text-blue-400 text-2xl mb-3">
+        🔐
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight">Sat Set Upload</h1>
+      <p class="text-sm text-slate-400 mt-1">Masuk terlebih dahulu untuk mengunggah foto ke Google Drive.</p>
     </div>
 
-    <div class="form-group">
-      <label for="keterangan" class="field-label">Keterangan Nama File (Opsional)</label>
-      <input type="text" id="keterangan" placeholder="Contoh: Beli bensin, KTP, dll">
-    </div>
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="loginUsername" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Username</label>
+        <input
+          type="text"
+          id="loginUsername"
+          required
+          autocomplete="username"
+          placeholder="Masukkan username"
+          class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+        >
+      </div>
 
-    <label for="inputFoto" class="btn-kamera">📸 Ambil Foto / Pilih</label>
-    <input type="file" id="inputFoto" accept="image/*" capture="environment">
+      <div>
+        <label for="loginPassword" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          required
+          autocomplete="current-password"
+          placeholder="Masukkan password"
+          class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+        >
+      </div>
 
-    <img id="preview" alt="Preview foto">
-    <div id="infoUkuran"></div>
-    <div id="status"></div>
+      <div id="loginStatus" class="hidden p-3 rounded-xl text-sm font-medium text-center"></div>
+
+      <button
+        type="submit"
+        id="btnLogin"
+        class="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold shadow-lg shadow-blue-900/30 transition cursor-pointer"
+      >
+        Masuk
+      </button>
+    </form>
   </div>
 
-  <!-- Kartu Riwayat Upload -->
-  <div class="card" id="historyCard" style="display: none;">
-    <div class="history-header">
-      <h2>🕒 Riwayat Upload</h2>
-      <button type="button" class="btn-clear" id="btnClearHistory">Hapus</button>
+  <!-- ==================== HALAMAN UTAMA APLIKASI ==================== -->
+  <div id="appView" class="hidden w-full max-w-md space-y-4">
+
+    <!-- Bar Info User & Tombol Logout -->
+    <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-lg">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <div class="w-9 h-9 rounded-full bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold shrink-0">
+          👤
+        </div>
+        <div class="overflow-hidden">
+          <div id="displayUserName" class="text-sm font-semibold text-slate-100 truncate">Pengguna</div>
+          <div class="text-xs text-slate-400">Siap upload ke Drive</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="btnLogout"
+        class="px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-medium text-slate-300 hover:text-red-400 hover:border-red-500/50 transition cursor-pointer shrink-0"
+      >
+        Keluar
+      </button>
     </div>
-    <ul class="history-list" id="historyList"></ul>
+
+    <!-- Kartu Utama Upload -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl">
+      <h1 class="text-xl font-bold text-center">⚡ Sat Set Upload</h1>
+      <p class="text-xs text-slate-400 text-center mt-1 mb-5">Auto kompres &amp; langsung rapi di folder Google Drive.</p>
+
+      <div class="space-y-4">
+        <div>
+          <label for="kategori" class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori Folder</label>
+          <select
+            id="kategori"
+            class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-blue-500 transition"
+          >
+            <option value="Struk & Nota">Struk &amp; Nota</option>
+            <option value="Dokumen">Dokumen</option>
+            <option value="Dokumentasi Kerja">Dokumentasi Kerja</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="keterangan" class="block text-xs font-semibold text-slate-300 mb-1.5">Keterangan Nama File (Opsional)</label>
+          <input
+            type="text"
+            id="keterangan"
+            placeholder="Contoh: Beli bensin, KTP, dll"
+            class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 transition"
+          >
+        </div>
+
+        <label
+          for="inputFoto"
+          class="block w-full py-4 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-center shadow-lg shadow-blue-900/30 transition cursor-pointer"
+        >
+          📸 Ambil Foto / Pilih
+        </label>
+        <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden">
+      </div>
+
+      <img id="preview" alt="Preview foto" class="hidden w-full max-h-64 object-cover rounded-xl mt-5 border border-slate-800">
+      <div id="infoUkuran" class="hidden text-xs text-slate-400 text-center mt-2"></div>
+      <div id="status" class="hidden mt-3 p-3 rounded-xl text-sm font-medium text-center"></div>
+    </div>
+
+    <!-- Kartu Riwayat Upload -->
+    <div id="historyCard" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold text-slate-200">🕒 Riwayat Upload</h2>
+        <button
+          type="button"
+          id="btnClearHistory"
+          class="px-2.5 py-1 rounded-lg border border-slate-700 text-xs text-slate-400 hover:text-red-400 hover:border-red-500/50 transition cursor-pointer"
+        >
+          Hapus
+        </button>
+      </div>
+      <ul id="historyList" class="space-y-2.5"></ul>
+    </div>
+
+  </div>
+
+  <!-- Modal Konfirmasi Custom (pengganti confirm()) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+    <div class="w-full max-w-xs bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-2xl text-center">
+      <p class="text-sm text-slate-200 mb-5">Hapus semua daftar riwayat upload dari perangkat ini? File di Google Drive tetap aman.</p>
+      <div class="flex gap-2 justify-center">
+        <button id="btnCancelClear" class="flex-1 py-2 rounded-xl border border-slate-700 text-xs font-medium text-slate-300 hover:bg-slate-800 transition cursor-pointer">Batal</button>
+        <button id="btnConfirmClear" class="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold text-white transition cursor-pointer">Hapus</button>
+      </div>
+    </div>
   </div>
 
   <script>
     // Ganti dengan URL Web App dari Google Apps Script Anda
-    const SCRIPT_URL = 'URL_WEB_APP_APPS_SCRIPT_ANDA';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxGSNPMqy1KpDso1xFJt0ltUV4McwmDKNVzxM0lvd5F-UIs5cbBTuUE422Jou8YwWY-/exec';
 
-    // Pengaturan kompresi & riwayat
+    // Pengaturan kompresi & penyimpanan lokal
     const MAX_WIDTH = 1280;
     const JPEG_QUALITY = 0.75;
+    const SESSION_KEY = 'satset_user_session';
     const HISTORY_KEY = 'satset_upload_history';
     const MAX_HISTORY = 20;
+
+    // Elemen DOM
+    const loginView = document.getElementById('loginView');
+    const appView = document.getElementById('appView');
+    const loginForm = document.getElementById('loginForm');
+    const loginUsername = document.getElementById('loginUsername');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginStatus = document.getElementById('loginStatus');
+    const btnLogin = document.getElementById('btnLogin');
+    const displayUserName = document.getElementById('displayUserName');
+    const btnLogout = document.getElementById('btnLogout');
 
     const kategoriSelect = document.getElementById('kategori');
     const keteranganInput = document.getElementById('keterangan');
@@ -149,39 +185,155 @@
     const historyList = document.getElementById('historyList');
     const btnClearHistory = document.getElementById('btnClearHistory');
 
-    // Tampilkan riwayat saat halaman pertama kali dibuka
-    renderRiwayat();
+    const confirmModal = document.getElementById('confirmModal');
+    const btnCancelClear = document.getElementById('btnCancelClear');
+    const btnConfirmClear = document.getElementById('btnConfirmClear');
 
-    btnClearHistory.addEventListener('click', function() {
-      if (confirm('Hapus semua daftar riwayat upload dari perangkat ini? (File di Google Drive tetap aman)')) {
-        localStorage.removeItem(HISTORY_KEY);
+    // ==================== INISIALISASI SESI ====================
+    function cekSesi() {
+      const sesi = localStorage.getItem(SESSION_KEY);
+      if (sesi) {
+        const user = JSON.parse(sesi);
+        displayUserName.textContent = user.name || user.username;
+        loginView.classList.add('hidden');
+        appView.classList.remove('hidden');
         renderRiwayat();
+      } else {
+        loginView.classList.remove('hidden');
+        appView.classList.add('hidden');
+      }
+    }
+
+    cekSesi();
+
+    // ==================== PROSES LOGIN ====================
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const username = loginUsername.value.trim();
+      const password = loginPassword.value.trim();
+
+      if (!username || !password) return;
+
+      btnLogin.disabled = true;
+      btnLogin.textContent = 'Memeriksa...';
+      tampilkanStatusLogin('loading', '⏳ Memverifikasi akun ke Google Sheet...');
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'login',
+            username: username,
+            password: password
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          localStorage.setItem(SESSION_KEY, JSON.stringify(result.user));
+          loginPassword.value = '';
+          loginStatus.classList.add('hidden');
+          cekSesi();
+        } else {
+          throw new Error(result.message || 'Username atau password salah.');
+        }
+      } catch (err) {
+        tampilkanStatusLogin('error', '❌ ' + err.message);
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = 'Masuk';
       }
     });
 
+    btnLogout.addEventListener('click', function() {
+      localStorage.removeItem(SESSION_KEY);
+      preview.classList.add('hidden');
+      infoUkuran.classList.add('hidden');
+      statusBox.classList.add('hidden');
+      cekSesi();
+    });
+
+    function tampilkanStatusLogin(tipe, pesan) {
+      loginStatus.classList.remove('hidden', 'bg-slate-800', 'text-amber-300', 'bg-red-950/80', 'text-red-300', 'border', 'border-red-800/60');
+      if (tipe === 'loading') {
+        loginStatus.classList.add('bg-slate-800', 'text-amber-300');
+      } else {
+        loginStatus.classList.add('bg-red-950/80', 'text-red-300', 'border', 'border-red-800/60');
+      }
+      loginStatus.textContent = pesan;
+    }
+
+    // ==================== RIWAYAT UPLOAD ====================
+    btnClearHistory.addEventListener('click', function() {
+      confirmModal.classList.remove('hidden');
+    });
+
+    btnCancelClear.addEventListener('click', function() {
+      confirmModal.classList.add('hidden');
+    });
+
+    btnConfirmClear.addEventListener('click', function() {
+      localStorage.removeItem(HISTORY_KEY);
+      renderRiwayat();
+      confirmModal.classList.add('hidden');
+    });
+
+    function simpanRiwayat(item) {
+      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      riwayat.unshift(item);
+      if (riwayat.length > MAX_HISTORY) riwayat.length = MAX_HISTORY;
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(riwayat));
+      renderRiwayat();
+    }
+
+    function renderRiwayat() {
+      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      if (riwayat.length === 0) {
+        historyCard.classList.add('hidden');
+        return;
+      }
+
+      historyCard.classList.remove('hidden');
+      historyList.innerHTML = riwayat.map(item => `
+        <li class="flex items-center justify-between gap-3 bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <div class="overflow-hidden">
+            <div class="text-xs font-semibold text-slate-100 truncate" title="${item.name}">${item.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${item.folder} • ${item.time}</div>
+          </div>
+          <a
+            href="${item.url}"
+            target="_blank"
+            class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold transition"
+          >
+            Buka
+          </a>
+        </li>
+      `).join('');
+    }
+
+    // ==================== KOMPRESI & UPLOAD OTOMATIS ====================
     inputFoto.addEventListener('change', async function(event) {
       const file = event.target.files[0];
       if (!file) return;
 
-      statusBox.className = 'loading';
-      statusBox.innerHTML = '⚙️ Mengompresi foto...';
-      infoUkuran.style.display = 'none';
+      tampilkanStatusUpload('loading', '⚙️ Mengompresi foto...');
+      infoUkuran.classList.add('hidden');
 
       try {
         const hasil = await kompresFoto(file, MAX_WIDTH, JPEG_QUALITY);
 
         preview.src = hasil.base64;
-        preview.style.display = 'block';
+        preview.classList.remove('hidden');
 
         const ukuranAsliKB = (file.size / 1024).toFixed(0);
         const ukuranBaruKB = (hasil.size / 1024).toFixed(0);
-        infoUkuran.innerHTML = `Ukuran: ${ukuranAsliKB} KB → <strong>${ukuranBaruKB} KB</strong>`;
-        infoUkuran.style.display = 'block';
+        infoUkuran.innerHTML = `Ukuran: ${ukuranAsliKB} KB → <strong class="text-slate-200">${ukuranBaruKB} KB</strong>`;
+        infoUkuran.classList.remove('hidden');
 
         await uploadOtomatis(hasil.base64);
       } catch (err) {
-        statusBox.className = 'error';
-        statusBox.innerHTML = '❌ Gagal memproses foto: ' + err.message;
+        tampilkanStatusUpload('error', '❌ Gagal memproses foto: ' + err.message);
       } finally {
         inputFoto.value = '';
       }
@@ -241,33 +393,21 @@
       return bersih ? `${tgl}_${bersih}.jpg` : `${tgl}_SatSet.jpg`;
     }
 
-    function simpanRiwayat(item) {
-      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-      riwayat.unshift(item); // Tambahkan ke urutan paling atas
-      if (riwayat.length > MAX_HISTORY) {
-        riwayat.length = MAX_HISTORY;
+    function tampilkanStatusUpload(tipe, html) {
+      statusBox.classList.remove(
+        'hidden',
+        'bg-slate-800', 'text-amber-300',
+        'bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-800/60',
+        'bg-red-950/80', 'text-red-300', 'border-red-800/60'
+      );
+      if (tipe === 'loading') {
+        statusBox.classList.add('bg-slate-800', 'text-amber-300');
+      } else if (tipe === 'success') {
+        statusBox.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-800/60');
+      } else {
+        statusBox.classList.add('bg-red-950/80', 'text-red-300', 'border', 'border-red-800/60');
       }
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(riwayat));
-      renderRiwayat();
-    }
-
-    function renderRiwayat() {
-      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-      if (riwayat.length === 0) {
-        historyCard.style.display = 'none';
-        return;
-      }
-
-      historyCard.style.display = 'block';
-      historyList.innerHTML = riwayat.map(item => `
-        <li class="history-item">
-          <div class="history-info">
-            <div class="history-name" title="${item.name}">${item.name}</div>
-            <div class="history-meta">${item.folder} • ${item.time}</div>
-          </div>
-          <a href="${item.url}" target="_blank" class="history-link">Buka</a>
-        </li>
-      `).join('');
+      statusBox.innerHTML = html;
     }
 
     async function uploadOtomatis(base64Image) {
@@ -275,10 +415,10 @@
       const keterangan = keteranganInput.value;
       const fileName = buatNamaFile(keterangan);
 
-      statusBox.className = 'loading';
-      statusBox.innerHTML = `⏳ Mengunggah ke folder <strong>${kategori}</strong>...`;
+      tampilkanStatusUpload('loading', `⏳ Mengunggah ke folder <strong>${kategori}</strong>...`);
 
       const payload = {
+        action: 'upload',
         image: base64Image,
         mimeType: 'image/jpeg',
         category: kategori,
@@ -294,10 +434,11 @@
         const result = await response.json();
 
         if (result.status === 'success') {
-          statusBox.className = 'success';
-          statusBox.innerHTML = `✅ Tersimpan di <strong>${result.folder}</strong><br><small>${result.name}</small><a href="${result.url}" target="_blank" class="link-drive">Buka di Google Drive</a>`;
-          
-          // Simpan ke riwayat upload
+          tampilkanStatusUpload(
+            'success',
+            `✅ Tersimpan di <strong>${result.folder}</strong><br><small class="opacity-80">${result.name}</small><a href="${result.url}" target="_blank" class="block mt-1.5 text-blue-300 underline font-semibold">Buka di Google Drive</a>`
+          );
+
           const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           simpanRiwayat({
             name: result.name,
@@ -311,8 +452,7 @@
           throw new Error(result.message);
         }
       } catch (err) {
-        statusBox.className = 'error';
-        statusBox.innerHTML = '❌ Gagal mengunggah: ' + err.message;
+        tampilkanStatusUpload('error', '❌ Gagal mengunggah: ' + err.message);
       }
     }
   </script>
