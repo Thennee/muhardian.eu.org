@@ -59,7 +59,7 @@
   </div>
 
   <!-- ==================== HALAMAN UTAMA APLIKASI ==================== -->
-  <div id="appPage" class="hidden w-full max-w-md space-y-4 pb-8">
+  <div id="appPage" class="hidden w-full max-w-md space-y-4 pb-2">
 
     <!-- Header User -->
     <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow">
@@ -93,9 +93,18 @@
             <option value="Struk & Nota">Struk &amp; Nota</option>
             <option value="Dokumen">Dokumen</option>
             <option value="Dokumentasi Kerja">Dokumentasi Kerja</option>
-            <option value="Lainnya">Foto Deni</option>
-            <option value="Lainnya">Lainnya</option>
+            <option value="__NEW_FOLDER__">➕ Buat Folder Baru</option>
           </select>
+        </div>
+
+        <div id="newFolderGroup" class="hidden">
+          <label for="newFolderName" class="block text-xs font-semibold text-blue-300 mb-1.5">Nama Folder Baru</label>
+          <input
+            type="text"
+            id="newFolderName"
+            placeholder="Ketik nama folder baru..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-blue-500/60 text-slate-100 text-sm focus:outline-none focus:border-blue-400 transition"
+          >
         </div>
 
         <div>
@@ -156,6 +165,18 @@
 
   </div>
 
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="w-full max-w-md text-center py-6 mt-auto">
+    <a
+      href="https://muhardian.eu.org"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[11px] text-slate-600 hover:text-slate-400 transition"
+    >
+      &copy; muhardian.eu.org
+    </a>
+  </footer>
+
   <!-- ==================== MODAL KONFIRMASI HAPUS RIWAYAT ==================== -->
   <div id="confirmModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 w-full max-w-xs shadow-2xl">
@@ -204,6 +225,8 @@
     const btnLogout = document.getElementById('btnLogout');
 
     const kategoriSelect = document.getElementById('kategori');
+    const newFolderGroup = document.getElementById('newFolderGroup');
+    const newFolderNameInput = document.getElementById('newFolderName');
     const keteranganInput = document.getElementById('keterangan');
     const inputFoto = document.getElementById('inputFoto');
     const preview = document.getElementById('preview');
@@ -222,6 +245,17 @@
     const confirmModal = document.getElementById('confirmModal');
     const btnCancelClear = document.getElementById('btnCancelClear');
     const btnConfirmClear = document.getElementById('btnConfirmClear');
+
+    // Tampilkan/sembunyikan input folder baru sesuai pilihan kategori
+    kategoriSelect.addEventListener('change', function() {
+      if (this.value === '__NEW_FOLDER__') {
+        newFolderGroup.classList.remove('hidden');
+        newFolderNameInput.focus();
+      } else {
+        newFolderGroup.classList.add('hidden');
+        newFolderNameInput.value = '';
+      }
+    });
 
     // ==================== MANAJEMEN SESI & LOGIN ====================
     function cekSesi() {
@@ -457,7 +491,17 @@
     }
 
     async function uploadOtomatis(base64Image) {
-      const kategori = kategoriSelect.value;
+      let kategori = kategoriSelect.value;
+      if (kategori === '__NEW_FOLDER__') {
+        kategori = newFolderNameInput.value.trim();
+        if (!kategori) {
+          statusBox.className = 'mt-3 p-3 rounded-xl text-xs font-medium text-center bg-red-950/80 text-red-300 border border-red-900';
+          statusBox.innerHTML = '❌ Silakan ketik nama folder baru terlebih dahulu.';
+          statusBox.classList.remove('hidden');
+          newFolderNameInput.focus();
+          return;
+        }
+      }
       const keterangan = keteranganInput.value;
       const fileName = buatNamaFile(keterangan);
 
@@ -498,6 +542,9 @@
           }
 
           keteranganInput.value = '';
+          if (kategoriSelect.value === '__NEW_FOLDER__') {
+            newFolderNameInput.value = '';
+          }
         } else {
           throw new Error(result.message);
         }
