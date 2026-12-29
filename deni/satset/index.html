@@ -79,7 +79,7 @@
     <!-- Kartu Upload Utama -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
       <h1 class="text-lg font-bold text-center text-white">⚡ Sat Set Upload</h1>
-      <p class="text-xs text-slate-400 text-center mt-1 mb-5">Auto kompres &amp; langsung rapih di folder Google Drive.</p>
+      <p class="text-xs text-slate-400 text-center mt-1 mb-5">Auto kompres &amp; langsung rapih di folder.</p>
 
       <div class="space-y-3.5">
         <div>
@@ -90,7 +90,7 @@
           >
             <option value="Foto Indoor">Foto Indoor</option>
             <option value="Foto Outdoor">Foto Outdoor</option>
-            <option value="Struk & Nota">Struk &amp; Nota</option>
+            <option value="Foto bebas">Foto bebas</option>
             <option value="Dokumen">Dokumen</option>
             <option value="Dokumentasi Kerja">Dokumentasi Kerja</option>
             <option value="__NEW_FOLDER__">➕ Buat Folder Baru</option>
@@ -159,7 +159,7 @@
         target="_blank"
         class="mt-4 inline-block px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold transition"
       >
-        Buka Folder Google Drive
+        Buka Folder Disini
       </a>
     </div>
 
@@ -181,7 +181,7 @@
   <div id="confirmModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 w-full max-w-xs shadow-2xl">
       <h3 class="text-sm font-bold text-white mb-2">Hapus Riwayat?</h3>
-      <p class="text-xs text-slate-400 mb-4">Semua daftar riwayat upload di perangkat ini akan dihapus. File di Google Drive tetap aman.</p>
+      <p class="text-xs text-slate-400 mb-4">Semua daftar riwayat upload di perangkat ini akan dihapus.</p>
       <div class="flex justify-end gap-2">
         <button
           type="button"
@@ -210,6 +210,7 @@
     const JPEG_QUALITY = 0.75;
     const SESSION_KEY = 'satset_user_session';
     const HISTORY_KEY = 'satset_upload_history';
+    const CUSTOM_FOLDERS_KEY = 'satset_custom_folders';
     const MAX_HISTORY = 20;
 
     // Elemen DOM
@@ -256,6 +257,42 @@
         newFolderNameInput.value = '';
       }
     });
+
+    // ==================== MANAJEMEN KATEGORI FOLDER KUSTOM ====================
+    function muatFolderKustom() {
+      const saved = JSON.parse(localStorage.getItem(CUSTOM_FOLDERS_KEY) || '[]');
+      const newFolderOption = kategoriSelect.querySelector('option[value="__NEW_FOLDER__"]');
+      saved.forEach(folderName => {
+        const sudahAda = Array.from(kategoriSelect.options).some(opt => opt.value === folderName);
+        if (!sudahAda) {
+          const opt = document.createElement('option');
+          opt.value = folderName;
+          opt.textContent = folderName;
+          kategoriSelect.insertBefore(opt, newFolderOption);
+        }
+      });
+    }
+
+    function simpanFolderKustom(folderName) {
+      if (!folderName || folderName === '__NEW_FOLDER__') return;
+      const saved = JSON.parse(localStorage.getItem(CUSTOM_FOLDERS_KEY) || '[]');
+      const sudahAda = Array.from(kategoriSelect.options).some(opt => opt.value === folderName);
+
+      if (!sudahAda) {
+        const newFolderOption = kategoriSelect.querySelector('option[value="__NEW_FOLDER__"]');
+        const opt = document.createElement('option');
+        opt.value = folderName;
+        opt.textContent = folderName;
+        kategoriSelect.insertBefore(opt, newFolderOption);
+      }
+
+      if (!saved.includes(folderName)) {
+        saved.push(folderName);
+        localStorage.setItem(CUSTOM_FOLDERS_KEY, JSON.stringify(saved));
+      }
+    }
+
+    muatFolderKustom();
 
     // ==================== MANAJEMEN SESI & LOGIN ====================
     function cekSesi() {
@@ -526,7 +563,7 @@
 
         if (result.status === 'success') {
           statusBox.className = 'mt-3 p-3 rounded-xl text-xs font-medium text-center bg-emerald-950/80 text-emerald-300 border border-emerald-900';
-          statusBox.innerHTML = `✅ Tersimpan di <strong>${result.folder}</strong><br><span class="text-[11px] opacity-80">${result.name}</span><a href="${result.url}" target="_blank" class="block mt-1.5 text-blue-300 underline font-semibold">Buka di Google Drive</a>`;
+          statusBox.innerHTML = `✅ Tersimpan di <strong>${result.folder}</strong><br><span class="text-[11px] opacity-80">${result.name}</span><a href="${result.url}" target="_blank" class="block mt-1.5 text-blue-300 underline font-semibold">Buka di Sini</a>`;
 
           const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           simpanRiwayat({
@@ -543,6 +580,9 @@
 
           keteranganInput.value = '';
           if (kategoriSelect.value === '__NEW_FOLDER__') {
+            simpanFolderKustom(result.folder);
+            kategoriSelect.value = result.folder;
+            newFolderGroup.classList.add('hidden');
             newFolderNameInput.value = '';
           }
         } else {
