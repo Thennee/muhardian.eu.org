@@ -1,487 +1,510 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deni Muhardian Project</title>
-    <link rel="icon" type="image/x-icon" href="https://muhardian.eu.org/love_like.ico">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0d0202;
-            color: #fecaca;
-            overflow-x: hidden;
-        }
-
-        .glow-red {
-            box-shadow: 0 0 25px rgba(220, 38, 38, 0.4);
-            border: 1px solid rgba(220, 38, 38, 0.5);
-        }
-
-        .text-glow-red {
-            text-shadow: 0 0 15px rgba(239, 68, 68, 0.7);
-        }
-
-        .gradient-bg {
-            background: radial-gradient(circle at top right, #450a0a 0%, #0d0202 100%);
-        }
-
-        .glass-card {
-            background: rgba(127, 29, 29, 0.1);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(239, 68, 68, 0.15);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .glass-card:hover {
-            background: rgba(127, 29, 29, 0.25);
-            border-color: rgba(239, 68, 68, 0.6);
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 15px 40px rgba(185, 28, 28, 0.3);
-        }
-
-        /* Tree View Styles */
-        .tree-container {
-            font-family: 'Courier New', Courier, monospace;
-            text-align: left;
-            font-size: 0.85rem;
-        }
-        .tree-item {
-            margin-left: 20px;
-            position: relative;
-            border-left: 1px dashed rgba(239, 68, 68, 0.3);
-            padding-left: 15px;
-        }
-        .tree-item::before {
-            content: "";
-            position: absolute;
-            top: 12px;
-            left: 0;
-            width: 10px;
-            border-top: 1px dashed rgba(239, 68, 68, 0.3);
-        }
-        .toggle-btn {
-            cursor: pointer;
-            color: #ef4444;
-            font-weight: bold;
-            display: inline-block;
-            width: 20px;
-            transition: transform 0.2s;
-        }
-        .hidden-content {
-            display: none;
-        }
-        .hidden-content.show {
-            display: block;
-        }
-
-        @keyframes shine-glow {
-            0%, 100% { 
-                box-shadow: 0 0 10px #ef4444, 0 0 20px #ef4444, 0 0 30px #991b1b;
-                text-shadow: 0 0 5px #fff, 0 0 10px #ef4444;
-            }
-            50% { 
-                box-shadow: 0 0 25px #ef4444, 0 0 50px #ef4444, 0 0 70px #b91c1c;
-                text-shadow: 0 0 10px #fff, 0 0 20px #ef4444;
-                transform: scale(1.05);
-            }
-        }
-
-        .btn-muhardian {
-            background: linear-gradient(45deg, #991b1b, #ef4444);
-            animation: shine-glow 2s ease-in-out infinite;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            display: inline-block;
-        }
-
-        .animate-pulse-slow {
-            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px #ef4444); }
-            50% { opacity: .6; filter: drop-shadow(0 0 25px #b91c1c); }
-        }
-
-        .red-gradient-text {
-            background: linear-gradient(to r, #f87171, #ef4444, #991b1b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .login-input {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 0.75rem;
-            width: 100%;
-            transition: all 0.3s;
-            outline: none;
-            font-size: 0.875rem;
-        }
-        .login-input:focus {
-            border-color: #ef4444;
-            box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
-        }
-
-        .fade-in-out {
-            transition: opacity 1s ease-in-out;
-            opacity: 1;
-        }
-        .fade-hidden {
-            opacity: 0;
-        }
-
-        .arabic-text {
-            font-family: 'Amiri', serif;
-            direction: rtl;
-            font-size: 1.25rem;
-            line-height: 1.8;
-        }
-
-        .social-link {
-            transition: all 0.3s ease;
-            color: rgba(254, 202, 202, 0.6);
-        }
-        .social-link:hover {
-            color: #ef4444;
-            transform: scale(1.2);
-            filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6));
-        }
-
-        /* Gallery Random Fade Styles */
-        .gallery-container {
-            position: relative;
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            border-radius: 1.5rem;
-            border: 2px solid rgba(239, 68, 68, 0.3);
-        }
-        .gallery-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 1.5s ease-in-out;
-        }
-        .gallery-img.active {
-            opacity: 1;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sat Set Foto ke Drive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="gradient-bg min-h-screen flex flex-col">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center p-4">
 
-    <!-- Header / Navbar -->
-    <nav class="sticky top-0 z-50 p-3 glass-card mx-4 mt-2 rounded-2xl flex justify-between items-center">
-        <div class="flex flex-col">
-            <div id="digital-clock" class="text-3xl font-extrabold tracking-widest text-red-500 text-glow-red leading-none">
-                00:00:00
-            </div>
-            <div id="digital-date" class="text-[10px] uppercase tracking-[0.3em] text-white/60 mt-1 font-bold">
-                Memuat Tanggal...
-            </div>
+  <!-- ==================== HALAMAN LOGIN ==================== -->
+  <div id="loginPage" class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl mt-10">
+    <div class="text-center mb-6">
+      <div class="text-3xl mb-2">🔐</div>
+      <h1 class="text-xl font-bold text-white">Login Sat Set Upload</h1>
+      <p class="text-xs text-slate-400 mt-1">Masuk menggunakan akun yang terdaftar di Google Sheets.</p>
+    </div>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="loginUsername" class="block text-xs font-semibold text-slate-300 mb-1.5">Username</label>
+        <input
+          type="text"
+          id="loginUsername"
+          required
+          autocomplete="username"
+          placeholder="Masukkan username"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-blue-500 transition"
+        >
+      </div>
+
+      <div>
+        <label for="loginPassword" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          required
+          autocomplete="current-password"
+          placeholder="Masukkan password"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-blue-500 transition"
+        >
+      </div>
+
+      <button
+        type="submit"
+        id="btnLogin"
+        class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-sm transition cursor-pointer"
+      >
+        Masuk
+      </button>
+    </form>
+
+    <div id="loginStatus" class="hidden mt-4 p-3 rounded-xl text-xs font-medium text-center"></div>
+  </div>
+
+  <!-- ==================== HALAMAN UTAMA APLIKASI ==================== -->
+  <div id="appPage" class="hidden w-full max-w-md space-y-4 pb-8">
+
+    <!-- Header User -->
+    <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow">
+      <div class="overflow-hidden">
+        <div class="text-xs text-slate-400">Halo,</div>
+        <div id="userNameDisplay" class="text-sm font-bold text-white truncate">-</div>
+      </div>
+      <button
+        type="button"
+        id="btnLogout"
+        class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-red-900/60 hover:text-red-300 text-slate-300 text-xs font-semibold border border-slate-700 transition cursor-pointer"
+      >
+        Keluar
+      </button>
+    </div>
+
+    <!-- Kartu Upload Utama -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <h1 class="text-lg font-bold text-center text-white">⚡ Sat Set Upload</h1>
+      <p class="text-xs text-slate-400 text-center mt-1 mb-5">Auto kompres &amp; langsung rapih di folder Google Drive.</p>
+
+      <div class="space-y-3.5">
+        <div>
+          <label for="kategori" class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori Folder</label>
+          <select
+            id="kategori"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-blue-500 transition"
+          >
+            <option value="Foto Indoor">Foto Indoor</option>
+            <option value="Foto Outdoor">Foto Outdoor</option>
+            <option value="Struk & Nota">Struk &amp; Nota</option>
+            <option value="Dokumen">Dokumen</option>
+            <option value="Dokumentasi Kerja">Dokumentasi Kerja</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
         </div>
 
-        <div class="hidden md:flex space-x-8 font-medium">
-            <a href="#top" class="hover:text-red-400 transition-colors">Beranda</a>
-            <a href="#hadits-section" class="hover:text-red-400 transition-colors">Hadits</a>
-            <a href="#galeri-section" class="hover:text-red-400 transition-colors">Galeri</a>
-            <a href="#live-chat" class="hover:text-red-400 transition-colors">ChatBox</a>
-        </div>
-        
-        <a href="https://muhardian.eu.org" target="_blank" class="btn-muhardian text-white px-8 py-2 rounded-full font-black tracking-widest transition-all text-center">
-            MUHARDIAN
-        </a>
-    </nav>
-
-    <!-- Konten Utama -->
-    <main id="top" class="flex-grow container mx-auto px-4 pt-4 pb-12">
-        <!-- Header Section -->
-        <header class="text-center mb-10 relative">
-            <div class="absolute inset-0 -top-20 bg-red-600/10 blur-[150px] rounded-full pointer-events-none"></div>
-            
-            <div class="max-w-3xl mx-auto space-y-2 pt-8">
-                <p class="text-red-200/60 text-lg">"Speak your mind. Let Gemini Ai do the rest."</p>
-                <p class="text-red-200/40 text-sm leading-relaxed italic">"Almost every application project I’ve developed has been powered by the capabilities of Gemini Ai, which serves as the primary architect behind my coding and design process. Whether it’s architecting complex back-end logic, debugging intricate scripts, or crafting intuitive user interfaces, Gemini AI has consistently handled the technical heavy lifting."</p>
-            </div>
-        </header>
-
-        <!-- Tata Letak Grid Utama -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-            
-            <!-- Kolom 1: Login Admin & Hadits Pendek -->
-            <div class="flex flex-col gap-8 h-full">
-                <!-- LOGIN ADMIN -->
-                <section class="glass-card p-8 rounded-3xl flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-red-950/50 rounded-2xl flex items-center justify-center mb-6 glow-red">
-                        <svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 text-white uppercase tracking-widest">Login Admin</h3>
-                    
-                    <div id="login-form" class="w-full space-y-3 mt-2">
-                        <input type="text" id="username" placeholder="Username" class="login-input">
-                        <input type="password" id="password" placeholder="Password" class="login-input">
-                        <button onclick="handleLogin()" class="w-full py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition-all shadow-[0_0_15px_rgba(239,68,68,0.3)]">
-                            MASUK
-                        </button>
-                        <p id="login-error" class="text-red-500 text-[10px] hidden font-bold mt-2 uppercase tracking-tighter animate-pulse">Akses Ditolak: Kredensial Salah!</p>
-                    </div>
-                </section>
-
-                <!-- HADITS BUKHORI MUSLIM -->
-                <section id="hadits-section" class="glass-card p-8 rounded-3xl flex flex-col items-center text-center flex-1 min-h-[350px] border-red-500/30">
-                    <div class="w-16 h-16 bg-red-950/50 rounded-2xl flex items-center justify-center mb-4 glow-red">
-                        <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 text-red-400 tracking-wider">Kumpulan Hadits</h3>
-                    
-                    <div id="hadits-display" class="fade-in-out flex flex-col justify-center gap-4 flex-grow">
-                        <div id="hadits-arab" class="arabic-text text-white"></div>
-                        <div id="hadits-indo" class="text-sm italic text-red-100/80 leading-relaxed px-2"></div>
-                        <div id="hadits-no" class="text-[10px] font-bold text-red-500 uppercase tracking-widest mt-2"></div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- Kolom 2: ChatBox -->
-            <section id="live-chat" class="glass-card p-6 rounded-3xl overflow-hidden glow-red ring-2 ring-red-500/30 flex flex-col h-full scroll-mt-32">
-                <div class="flex items-center justify-center gap-3 mb-6">
-                    <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></div>
-                    <h3 class="text-2xl font-bold tracking-widest text-red-400 uppercase">ChatBox</h3>
-                </div>
-                <div class="w-full bg-black/60 rounded-2xl overflow-hidden border border-red-900/50 shadow-inner flex-grow min-h-[400px]">
-                    <iframe src="https://muhardian.eu.org/deni/cbox/" width="100%" height="100%" frameborder="0" scrolling="auto" class="rounded-2xl opacity-90 hover:opacity-100"></iframe>
-                </div>
-            </section>
-
-            <!-- Kolom 3: Project & Socials -->
-            <div class="flex flex-col gap-8 h-full">
-                <!-- KOTAK PROJECT -->
-                <section class="glass-card p-8 rounded-3xl flex flex-col flex-1">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-12 h-12 bg-red-950/50 rounded-xl flex items-center justify-center glow-red">
-                            <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white">Project</h3>
-                    </div>
-                    
-                    <div class="tree-container text-red-100/80 max-h-[400px] overflow-y-auto pr-2">
-                        <!-- Tahun 2025 -->
-                        <div class="mb-2">
-                            <span class="toggle-btn" onclick="toggleTree('content-2025', this)">+</span> Tahun 2025
-                            <div id="content-2025" class="tree-item hidden-content">
-                                <a href="https://muhardian.eu.org/" target="_blank" class="hover:text-red-400 block py-1 text-xs">Main Web</a>
-                            </div>
-                        </div>
-                        <!-- Tahun 2026 -->
-                        <div class="mb-2">
-                            <span class="toggle-btn" onclick="toggleTree('content-2026', this)">+</span> Tahun 2026
-                            <div id="content-2026" class="tree-item hidden-content">
-                                <a href="https://muhardian.eu.org/deni/Al-Quran" target="_blank" class="hover:text-red-400 block py-1 text-xs">Al-Quran</a>
-                                <a href="https://muhardian.eu.org/deni/doa" target="_blank" class="hover:text-red-400 block py-1 text-xs">Do'a Pilihan</a>
-                                <a href="https://muhardian.eu.org/deni/jadwal" target="_blank" class="hover:text-red-400 block py-1 text-xs">Jadwal Solat & kalender Hijriah</a>
-                                <a href="http://muhardian.eu.org/deni/img" target="_blank" class="hover:text-red-400 block py-1 text-xs">Fade foto change</a>
-                                <a href="https://muhardian.eu.org/3D/index.html" target="_blank" class="hover:text-red-400 block py-1 text-xs">3D Project</a>
-                                <a href="https://muhardian.eu.org/riky" target="_blank" class="hover:text-red-400 block py-1 text-xs">Riky Project</a>
-                                <a href="https://muhardian.eu.org/deni/zikir" target="_blank" class="hover:text-red-400 block py-1 text-xs">Dzikir</a>
-                                <a href="https://muhardian.eu.org/deni/cal" target="_blank" class="hover:text-red-400 block py-1 text-xs">Kalkulator</a>
-                                <a href="https://muhardian.eu.org/deni/mario" target="_blank" class="hover:text-red-400 block py-1 text-xs">Game Mario</a>
-                                <a href="https://muhardian.eu.org/deni/cbox" target="_blank" class="hover:text-red-400 block py-1 text-xs">Chat Box</a>
-                                <a href="https://muhardian.eu.org/deni/sfi" target="_blank" class="hover:text-red-400 block py-1 text-xs">Foto Kuda SFI</a>
-                                <a href="https://muhardian.eu.org/deni/undian" target="_blank" class="hover:text-red-400 block py-1 text-xs">Undian</a>
-                                <a href="https://muhardian.eu.org/cms" target="_blank" class="hover:text-red-400 block py-1 text-xs">Protected Assets</a>
-                                <a href="https://muhardian.eu.org/Db" target="_blank" class="hover:text-red-400 block py-1 text-xs">Inv Barang</a>
-                                <a href="https://muhardian.eu.org/scan" target="_blank" class="hover:text-red-400 block py-1 text-xs">Scan QR</a>
-                                <a href="https://muhardian.eu.org/deni/cuaca" target="_blank" class="hover:text-red-400 block py-1 text-xs">Cuaca Bojonggede</a>
-                                <a href="https://muhardian.eu.org/deni/password" target="_blank" class="hover:text-red-400 block py-1 text-xs">Password Generator</a>
-                                <a href="https://muhardian.eu.org/deni/qrcode" target="_blank" class="hover:text-red-400 block py-1 text-xs">Scan & Generator QR Code</a>
-                                <a href="https://muhardian.eu.org/deni/sakuku" target="_blank" class="hover:text-red-400 block py-1 text-xs">Sakuku</a>
-                                <a href="https://muhardian.eu.org/deni/sakuria" target="_blank" class="hover:text-red-400 block py-1 text-xs">SakuRia</a>
-                                <a href="https://muhardian.eu.org/whs" target="_blank" class="hover:text-red-400 block py-1 text-xs">WHS-Stuffing</a>
-                                <a href="https://muhardian.eu.org/whs/att" target="_blank" class="hover:text-red-400 block py-1 text-xs">WHS-Att</a>
-                                <a href="https://muhardian.eu.org/whs/temp_project" target="_blank" class="hover:text-red-400 block py-1 text-xs">WHS-Temp Project</a>
-                                <a href="https://muhardian.eu.org/whs/report" target="_blank" class="hover:text-red-400 block py-1 text-xs">WHS-Report</a>
-                                <a href="https://muhardian.eu.org/deni/cloud" target="_blank" class="hover:text-red-400 block py-1 text-xs">OS XP Cloud</a>
-                                <a href="http://muhardian.eu.org/deni/landing_page/deni1" target="_blank" class="hover:text-red-400 block py-1 text-xs">Landing Page 1</a>
-                                                                                             
-                            </div>
-                        </div>
-                        <!-- Tahun 2027 -->
-                        <div class="mb-2">
-                            <span class="toggle-btn" onclick="toggleTree('content-2027', this)">+</span> Tahun 2027
-                            <div id="content-2027" class="tree-item hidden-content">
-                                <a href="http://muhardian.eu.org/deni/satset" target="_blank" class="hover:text-red-400 block py-1 text-xs">Sat Set Foto Upload</a>
-                            </div>
-                        </div>
-                        <!-- IT Tools -->
-                        <div class="mb-2">
-                            <span class="toggle-btn" onclick="toggleTree('content-it', this)">+</span> IT Tools
-                            <div id="content-it" class="tree-item hidden-content">
-                                <a href="https://muhardian.eu.org/it/disableAI/" target="_blank" class="hover:text-red-400 block py-1 text-xs">Disable AI win 11</a>
-                                <a href="http://muhardian.eu.org/OfficeSetup.exe" target="_blank" class="hover:text-red-400 block py-1 text-xs">Download Office 365</a>
-                                <a href="https://muhardian.eu.org/it/CleanTemp" target="_blank" class="hover:text-red-400 block py-1 text-xs">Clean Temp OS</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- HUBUNGI KAMI -->
-                <section class="glass-card p-8 rounded-3xl flex flex-col items-center text-center">
-                    <h3 class="text-xl font-bold mb-6 text-red-400 uppercase tracking-widest">Hubungi Kami</h3>
-                    <div class="grid grid-cols-5 gap-4 justify-center items-center w-full">
-                        <a href="https://www.instagram.com/justmindeal/" target="_blank" class="social-link flex justify-center" title="Instagram">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                        <a href="https://www.facebook.com/justmind" target="_blank" class="social-link flex justify-center" title="Facebook">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </a>
-                        <a href="https://x.com/just_mind" target="_blank" class="social-link flex justify-center" title="X (Twitter)">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-                        </a>
-                        <a href="https://www.youtube.com/@DeniMuhardian/videos" target="_blank" class="social-link flex justify-center" title="YouTube">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </a>
-                        <a href="https://about.me/denimuhardian" target="_blank" class="social-link flex justify-center" title="About.me">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        </a>
-                    </div>
-                </section>
-            </div>
+        <div>
+          <label for="keterangan" class="block text-xs font-semibold text-slate-300 mb-1.5">Keterangan Nama File (Opsional)</label>
+          <input
+            type="text"
+            id="keterangan"
+            placeholder="Contoh: Beli bensin, KTP, dll"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-blue-500 transition"
+          >
         </div>
 
-        <!-- BAGIAN GALERI RANDOM FADE -->
-        <section id="galeri-section" class="mt-24 mb-12 scroll-mt-32">
-            <div class="flex items-center gap-4 mb-10">
-                <div class="h-px flex-grow bg-gradient-to-r from-transparent via-red-600 to-transparent"></div>
-                <h2 class="text-3xl font-black text-glow-red uppercase tracking-tighter">Galeri</h2>
-                <div class="h-px flex-grow bg-gradient-to-r from-transparent via-red-600 to-transparent"></div>
-            </div>
+        <label
+          for="inputFoto"
+          class="block w-full py-4 mt-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-center text-base cursor-pointer transition"
+        >
+          📸 Ambil Foto / Pilih
+        </label>
+        <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden">
+      </div>
 
-            <div class="flex flex-col items-center">
-                <div class="gallery-container glass-card shadow-2xl">
-                    <img src="https://muhardian.eu.org/deni/img/nature1.jpg" alt="Nature 1" class="gallery-img active">
-                    <img src="https://muhardian.eu.org/deni/img/nature2.jpg" alt="Nature 2" class="gallery-img">
-                    <img src="https://muhardian.eu.org/deni/img/nature3.jpg" alt="Nature 3" class="gallery-img">
-                    <img src="https://muhardian.eu.org/deni/img/nature4.jpg" alt="Nature 4" class="gallery-img">
-                    <img src="https://muhardian.eu.org/deni/img/nature5.jpg" alt="Nature 5" class="gallery-img">
-                    <img src="https://muhardian.eu.org/deni/img/nature6.jpg" alt="Nature 6" class="gallery-img">
-                </div>
-            </div>
-        </section>
-    </main>
+      <img id="preview" alt="Preview foto" class="hidden w-full max-h-64 object-cover rounded-xl mt-5 border border-slate-800">
+      <div id="infoUkuran" class="hidden text-xs text-slate-400 text-center mt-2"></div>
+      <div id="status" class="hidden mt-3 p-3 rounded-xl text-xs font-medium text-center"></div>
+    </div>
 
-    <!-- Footer -->
-    <footer id="kontak" class="mt-8 border-t border-red-900/50 bg-black/60 backdrop-blur-2xl py-12 px-4 relative overflow-hidden text-center">
-        <p class="text-red-100/30 italic text-sm">
-            <a href="https://muhardian.eu.org" target="_blank" class="hover:text-red-400 transition-colors">© 2026 Muhardian. Seluruh hak cipta dilindungi.</a>
-        </p>
-    </footer>
+    <!-- Kartu Riwayat Upload -->
+    <div id="historyCard" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold text-slate-200">🕒 Riwayat Upload</h2>
+        <button
+          type="button"
+          id="btnClearHistory"
+          class="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-400 hover:text-red-400 hover:border-red-400 text-xs transition cursor-pointer"
+        >
+          Hapus
+        </button>
+      </div>
+      <ul id="historyList" class="space-y-2.5"></ul>
+    </div>
 
-    <script>
-        const daftarHadits = [
-            { no: "HR. Bukhari No. 1", arab: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", indo: "Sesungguhnya setiap amalan tergantung pada niatnya." },
-            { no: "HR. Bukhari & Muslim", arab: "الدِّينُ النَّصِيحَةُ", indo: "Agama itu adalah nasihat." },
-            { no: "HR. Muslim No. 223", arab: "الطُّهُورُ شَطْرُ الإِيمَانِ", indo: "Kebersihan itu sebagian dari iman." },
-            { no: "HR. Bukhari No. 6018", arab: "مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ", indo: "Siapa yang tidak menyayangi maka tidak akan disayangi." },
-            { no: "HR. Muslim No. 145", arab: "بَدَأَ الإِسْلاَمُ غَرِيبًا", indo: "Islam muncul dalam keadaan asing." },
-            { no: "HR. Bukhari No. 6416", arab: "نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ الصِّحَّةُ وَالْفَرَاغُ", indo: "Dua kenikmatan yang kebanyakan manusia tertipu padanya: kesehatan dan waktu luang." },
-            { no: "HR. Bukhari No. 13", arab: "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", indo: "Tidak sempurna iman seseorang hingga ia mencintai saudaranya seperti mencintai dirinya sendiri." },
-            { no: "HR. Muslim No. 2674", arab: "الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ", indo: "Dunia adalah penjara bagi orang mukmin dan surga bagi orang kafir." },
-            { no: "HR. Bukhari No. 6114", arab: "الْحَيَاءُ لاَ يَأْتِي إِلاَّ بِخَيْرٍ", indo: "Rasa malu itu tidaklah mendatangkan kecuali kebaikan." },
-            { no: "HR. Bukhari No. 6035", arab: "الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ", indo: "Kata-kata yang baik adalah sedekah." }
-        ];
+    <!-- Kartu QR Code Folder Google Drive -->
+    <div id="qrCard" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl text-center">
+      <h2 class="text-sm font-semibold text-slate-200 mb-1">📱 Scan QR ke Folder Drive</h2>
+      <p id="qrFolderName" class="text-xs text-slate-400 mb-4">Folder: -</p>
+      <div class="inline-flex items-center justify-center bg-white p-4 rounded-2xl shadow-inner">
+        <div id="qrCodeContainer" class="flex items-center justify-center"></div>
+      </div>
+      <a
+        id="qrFolderLink"
+        href="#"
+        target="_blank"
+        class="mt-4 inline-block px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold transition"
+      >
+        Buka Folder Google Drive
+      </a>
+    </div>
 
-        let currentHaditsIndex = 0;
+  </div>
 
-        function updateHadits() {
-            const display = document.getElementById('hadits-display');
-            const arab = document.getElementById('hadits-arab');
-            const indo = document.getElementById('hadits-indo');
-            const no = document.getElementById('hadits-no');
+  <!-- ==================== MODAL KONFIRMASI HAPUS RIWAYAT ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 w-full max-w-xs shadow-2xl">
+      <h3 class="text-sm font-bold text-white mb-2">Hapus Riwayat?</h3>
+      <p class="text-xs text-slate-400 mb-4">Semua daftar riwayat upload di perangkat ini akan dihapus. File di Google Drive tetap aman.</p>
+      <div class="flex justify-end gap-2">
+        <button
+          type="button"
+          id="btnCancelClear"
+          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="btnConfirmClear"
+          class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold cursor-pointer"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
 
-            if (!display) return;
-            display.classList.add('fade-hidden');
+  <script>
+    // Ganti dengan URL Web App dari Google Apps Script Anda
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxGSNPMqy1KpDso1xFJt0ltUV4McwmDKNVzxM0lvd5F-UIs5cbBTuUE422Jou8YwWY-/exec';
 
-            setTimeout(() => {
-                const h = daftarHadits[currentHaditsIndex];
-                if (h) {
-                    arab.textContent = h.arab;
-                    indo.textContent = h.indo;
-                    no.textContent = h.no;
-                }
+    // Pengaturan kompresi, sesi, & riwayat
+    const MAX_WIDTH = 1280;
+    const JPEG_QUALITY = 0.75;
+    const SESSION_KEY = 'satset_user_session';
+    const HISTORY_KEY = 'satset_upload_history';
+    const MAX_HISTORY = 20;
 
-                display.classList.remove('fade-hidden');
-                currentHaditsIndex = (currentHaditsIndex + 1) % daftarHadits.length;
-            }, 1000);
+    // Elemen DOM
+    const loginPage = document.getElementById('loginPage');
+    const loginForm = document.getElementById('loginForm');
+    const loginUsername = document.getElementById('loginUsername');
+    const loginPassword = document.getElementById('loginPassword');
+    const btnLogin = document.getElementById('btnLogin');
+    const loginStatus = document.getElementById('loginStatus');
+
+    const appPage = document.getElementById('appPage');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const btnLogout = document.getElementById('btnLogout');
+
+    const kategoriSelect = document.getElementById('kategori');
+    const keteranganInput = document.getElementById('keterangan');
+    const inputFoto = document.getElementById('inputFoto');
+    const preview = document.getElementById('preview');
+    const infoUkuran = document.getElementById('infoUkuran');
+    const statusBox = document.getElementById('status');
+
+    const historyCard = document.getElementById('historyCard');
+    const historyList = document.getElementById('historyList');
+    const btnClearHistory = document.getElementById('btnClearHistory');
+
+    const qrCard = document.getElementById('qrCard');
+    const qrFolderName = document.getElementById('qrFolderName');
+    const qrCodeContainer = document.getElementById('qrCodeContainer');
+    const qrFolderLink = document.getElementById('qrFolderLink');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const btnCancelClear = document.getElementById('btnCancelClear');
+    const btnConfirmClear = document.getElementById('btnConfirmClear');
+
+    // ==================== MANAJEMEN SESI & LOGIN ====================
+    function cekSesi() {
+      const saved = localStorage.getItem(SESSION_KEY);
+      if (saved) {
+        try {
+          const user = JSON.parse(saved);
+          userNameDisplay.textContent = user.name || user.username;
+          loginPage.classList.add('hidden');
+          appPage.classList.remove('hidden');
+          renderRiwayat();
+          return;
+        } catch (e) {
+          localStorage.removeItem(SESSION_KEY);
         }
+      }
+      appPage.classList.add('hidden');
+      loginPage.classList.remove('hidden');
+    }
 
-        setInterval(updateHadits, 5000);
-        updateHadits();
+    cekSesi();
 
-        // Gallery Random Fade Logic
-        const galleryImgs = document.querySelectorAll('.gallery-img');
-        let currentImgIndex = 0;
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const username = loginUsername.value.trim();
+      const password = loginPassword.value.trim();
 
-        function changeGalleryImage() {
-            galleryImgs[currentImgIndex].classList.remove('active');
+      if (!username || !password) return;
 
-            let nextIndex;
-            do {
-                nextIndex = Math.floor(Math.random() * galleryImgs.length);
-            } while (nextIndex === currentImgIndex);
+      btnLogin.disabled = true;
+      btnLogin.textContent = 'Memeriksa...';
+      loginStatus.className = 'mt-4 p-3 rounded-xl text-xs font-medium text-center bg-slate-800 text-amber-300';
+      loginStatus.textContent = '⏳ Memverifikasi akun di Google Sheets...';
+      loginStatus.classList.remove('hidden');
 
-            currentImgIndex = nextIndex;
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'login',
+            username: username,
+            password: password
+          })
+        });
 
-            setTimeout(() => {
-                galleryImgs[currentImgIndex].classList.add('active');
-            }, 100); 
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          localStorage.setItem(SESSION_KEY, JSON.stringify(result.user));
+          loginForm.reset();
+          loginStatus.classList.add('hidden');
+          cekSesi();
+        } else {
+          throw new Error(result.message || 'Login gagal.');
         }
+      } catch (err) {
+        loginStatus.className = 'mt-4 p-3 rounded-xl text-xs font-medium text-center bg-red-950/80 text-red-300 border border-red-900';
+        loginStatus.textContent = '❌ ' + err.message;
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = 'Masuk';
+      }
+    });
 
-        setInterval(changeGalleryImage, 6000);
+    btnLogout.addEventListener('click', function() {
+      localStorage.removeItem(SESSION_KEY);
+      preview.classList.add('hidden');
+      infoUkuran.classList.add('hidden');
+      statusBox.classList.add('hidden');
+      qrCard.classList.add('hidden');
+      cekSesi();
+    });
 
-        function handleLogin() {
-            const user = document.getElementById('username').value;
-            const pass = document.getElementById('password').value;
-            const errorMsg = document.getElementById('login-error');
+    // ==================== RIWAYAT UPLOAD & QR CODE ====================
+    btnClearHistory.addEventListener('click', function() {
+      confirmModal.classList.remove('hidden');
+    });
 
-            if (user === "admin" && pass === "admin") {
-                errorMsg.classList.add('hidden');
-                window.location.href = "https://muhardian.eu.org/cms";
+    btnCancelClear.addEventListener('click', function() {
+      confirmModal.classList.add('hidden');
+    });
+
+    btnConfirmClear.addEventListener('click', function() {
+      localStorage.removeItem(HISTORY_KEY);
+      renderRiwayat();
+      qrCard.classList.add('hidden');
+      confirmModal.classList.add('hidden');
+    });
+
+    function tampilkanQRCode(folderUrl, folderName) {
+      if (!folderUrl) return;
+      qrFolderName.textContent = 'Folder: ' + folderName;
+      qrFolderLink.href = folderUrl;
+      qrCodeContainer.innerHTML = '';
+
+      // Ukuran 240x240px agar proporsional seukuran hasil preview foto
+      new QRCode(qrCodeContainer, {
+        text: folderUrl,
+        width: 240,
+        height: 240,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      qrCard.classList.remove('hidden');
+    }
+
+    function simpanRiwayat(item) {
+      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      riwayat.unshift(item);
+      if (riwayat.length > MAX_HISTORY) {
+        riwayat.length = MAX_HISTORY;
+      }
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(riwayat));
+      renderRiwayat();
+    }
+
+    function renderRiwayat() {
+      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      if (riwayat.length === 0) {
+        historyCard.classList.add('hidden');
+        qrCard.classList.add('hidden');
+        return;
+      }
+
+      historyCard.classList.remove('hidden');
+      historyList.innerHTML = riwayat.map(item => `
+        <li class="flex items-center justify-between gap-3 bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <div class="overflow-hidden">
+            <div class="text-xs font-semibold text-slate-100 truncate" title="${item.name}">${item.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${item.folder} • ${item.time}</div>
+          </div>
+          <a
+            href="${item.url}"
+            target="_blank"
+            class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold transition"
+          >
+            Buka
+          </a>
+        </li>
+      `).join('');
+
+      // Tampilkan QR Code untuk folder dari riwayat paling baru jika tersedia
+      const terbaru = riwayat.find(item => item.folderUrl);
+      if (terbaru) {
+        tampilkanQRCode(terbaru.folderUrl, terbaru.folder);
+      }
+    }
+
+    // ==================== KOMPRESI & UPLOAD FOTO ====================
+    inputFoto.addEventListener('change', async function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      statusBox.className = 'mt-3 p-3 rounded-xl text-xs font-medium text-center bg-slate-800 text-amber-300';
+      statusBox.innerHTML = '⚙️ Mengompresi foto...';
+      statusBox.classList.remove('hidden');
+      infoUkuran.classList.add('hidden');
+
+      try {
+        const hasil = await kompresFoto(file, MAX_WIDTH, JPEG_QUALITY);
+
+        preview.src = hasil.base64;
+        preview.classList.remove('hidden');
+
+        const ukuranAsliKB = (file.size / 1024).toFixed(0);
+        const ukuranBaruKB = (hasil.size / 1024).toFixed(0);
+        infoUkuran.innerHTML = `Ukuran: ${ukuranAsliKB} KB → <strong class="text-slate-200">${ukuranBaruKB} KB</strong>`;
+        infoUkuran.classList.remove('hidden');
+
+        await uploadOtomatis(hasil.base64);
+      } catch (err) {
+        statusBox.className = 'mt-3 p-3 rounded-xl text-xs font-medium text-center bg-red-950/80 text-red-300 border border-red-900';
+        statusBox.innerHTML = '❌ Gagal memproses foto: ' + err.message;
+      } finally {
+        inputFoto.value = '';
+      }
+    });
+
+    function kompresFoto(file, maxSize, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Tidak dapat membaca file.'));
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+          img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              }
             } else {
-                errorMsg.classList.remove('hidden');
-                document.getElementById('password').value = "";
+              if (height > maxSize) {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
             }
-        }
 
-        function toggleTree(id, btn) {
-            const element = document.getElementById(id);
-            if(!element) return;
-            element.classList.toggle('show');
-            btn.textContent = element.classList.contains('show') ? '-' : '+';
-        }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
 
-        function updateClock() {
-            const now = new Date();
-            const clockEl = document.getElementById('digital-clock');
-            const dateEl = document.getElementById('digital-date');
-            if (clockEl) clockEl.textContent = now.toLocaleTimeString('id-ID', { hour12: false });
-            if (dateEl) dateEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const base64 = canvas.toDataURL('image/jpeg', quality);
+            const base64Length = base64.length - 'data:image/jpeg;base64,'.length;
+            const estimatedBytes = Math.round((base64Length * 3) / 4);
+
+            resolve({ base64, size: estimatedBytes });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function buatNamaFile(keterangan) {
+      const now = new Date();
+      const tgl = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0') + '_' +
+        String(now.getHours()).padStart(2, '0') + '-' +
+        String(now.getMinutes()).padStart(2, '0') + '-' +
+        String(now.getSeconds()).padStart(2, '0');
+
+      const bersih = keterangan.trim().replace(/[^a-zA-Z0-9\s-_]/g, '').replace(/\s+/g, '_');
+      return bersih ? `${tgl}_${bersih}.jpg` : `${tgl}_SatSet.jpg`;
+    }
+
+    async function uploadOtomatis(base64Image) {
+      const kategori = kategoriSelect.value;
+      const keterangan = keteranganInput.value;
+      const fileName = buatNamaFile(keterangan);
+
+      statusBox.className = 'mt-3 p-3 rounded-xl text-xs font-medium text-center bg-slate-800 text-amber-300';
+      statusBox.innerHTML = `⏳ Mengunggah ke folder <strong>${kategori}</strong>...`;
+
+      const payload = {
+        action: 'upload',
+        image: base64Image,
+        mimeType: 'image/jpeg',
+        category: kategori,
+        fileName: fileName
+      };
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          statusBox.className = 'mt-3 p-3 rounded-xl text-xs font-medium text-center bg-emerald-950/80 text-emerald-300 border border-emerald-900';
+          statusBox.innerHTML = `✅ Tersimpan di <strong>${result.folder}</strong><br><span class="text-[11px] opacity-80">${result.name}</span><a href="${result.url}" target="_blank" class="block mt-1.5 text-blue-300 underline font-semibold">Buka di Google Drive</a>`;
+
+          const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+          simpanRiwayat({
+            name: result.name,
+            folder: result.folder,
+            url: result.url,
+            folderUrl: result.folderUrl,
+            time: waktu
+          });
+
+          if (result.folderUrl) {
+            tampilkanQRCode(result.folderUrl, result.folder);
+          }
+
+          keteranganInput.value = '';
+        } else {
+          throw new Error(result.message);
         }
-        setInterval(updateClock, 1000);
-        updateClock();
-    </script>
+      } catch (err) {
+        statusBox.className = 'mt-3 p-3 rounded-xl text-xs font-medium text-center bg-red-950/80 text-red-300 border border-red-900';
+        statusBox.innerHTML = '❌ Gagal mengunggah: ' + err.message;
+      }
+    }
+  </script>
+
 </body>
 </html>
