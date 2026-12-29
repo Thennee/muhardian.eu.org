@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sat Set Foto ke Drive</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 20px; background: #0f172a; color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+    }
+    .card {
+      background: #1e293b; padding: 24px; border-radius: 16px;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 6px; text-align: center; }
+    p.subtitle { font-size: 0.85rem; color: #94a3b8; margin: 0 0 20px; text-align: center; }
+    
+    .form-group { margin-bottom: 14px; text-align: left; }
+    label.field-label {
+      display: block; font-size: 0.8rem; color: #cbd5e1;
+      margin-bottom: 6px; font-weight: 600;
+    }
+    select, input[type="text"] {
+      width: 100%; padding: 12px; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: #f8fafc;
+      font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+    }
+    select:focus, input[type="text"]:focus { border-color: #3b82f6; }
+
+    .btn-kamera {
+      display: block; width: 100%; padding: 16px; margin-top: 8px;
+      background: #3b82f6; color: white; font-weight: 700; font-size: 1.05rem;
+      border-radius: 12px; cursor: pointer; border: none; text-align: center; transition: 0.2s;
+    }
+    .btn-kamera:active { transform: scale(0.97); background: #2563eb; }
+    input[type="file"] { display: none; }
+
+    #preview {
+      width: 100%; max-height: 260px; object-fit: cover;
+      border-radius: 12px; margin-top: 18px; display: none;
+    }
+    #infoUkuran {
+      font-size: 0.8rem; color: #94a3b8; margin-top: 8px; text-align: center; display: none;
+    }
+    #status {
+      margin-top: 12px; padding: 12px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 500; text-align: center; display: none;
+    }
+    .loading { background: #334155; color: #facc15; display: block !important; }
+    .success { background: #064e3b; color: #6ee7b7; display: block !important; }
+    .error   { background: #7f1d1d; color: #fca5a5; display: block !important; }
+    .link-drive { color: #93c5fd; text-decoration: underline; display: block; margin-top: 6px; }
+
+    /* Gaya untuk Kartu Riwayat Upload */
+    .history-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .history-header h2 { font-size: 1rem; margin: 0; color: #e2e8f0; }
+    .btn-clear {
+      background: transparent; border: 1px solid #475569; color: #94a3b8;
+      padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;
+    }
+    .btn-clear:hover { color: #f87171; border-color: #f87171; }
+    .history-list { list-style: none; padding: 0; margin: 0; }
+    .history-item {
+      background: #0f172a; padding: 12px; border-radius: 10px;
+      margin-bottom: 10px; border: 1px solid #334155;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .history-item:last-child { margin-bottom: 0; }
+    .history-info { overflow: hidden; }
+    .history-name {
+      font-size: 0.85rem; font-weight: 600; color: #f1f5f9;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .history-meta { font-size: 0.75rem; color: #94a3b8; margin-top: 3px; }
+    .history-link {
+      flex-shrink: 0; background: #1e40af; color: #dbeafe;
+      text-decoration: none; font-size: 0.78rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px;
+    }
+    .history-link:hover { background: #2563eb; }
+    .history-empty {
+      font-size: 0.85rem; color: #64748b; text-align: center; margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kartu Utama -->
+  <div class="card">
+    <h1>⚡ Sat Set Upload</h1>
+    <p class="subtitle">Auto kompres &amp; langsung rapih di folder Google Drive.</p>
+
+    <div class="form-group">
+      <label for="kategori" class="field-label">Kategori Folder</label>
+      <select id="kategori">
+        <option value="Struk & Nota">Struk &amp; Nota</option>
+        <option value="Dokumen">Dokumen</option>
+        <option value="Dokumentasi Kerja">Dokumentasi Kerja</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="keterangan" class="field-label">Keterangan Nama File (Opsional)</label>
+      <input type="text" id="keterangan" placeholder="Contoh: Beli bensin, KTP, dll">
+    </div>
+
+    <label for="inputFoto" class="btn-kamera">📸 Ambil Foto / Pilih</label>
+    <input type="file" id="inputFoto" accept="image/*" capture="environment">
+
+    <img id="preview" alt="Preview foto">
+    <div id="infoUkuran"></div>
+    <div id="status"></div>
+  </div>
+
+  <!-- Kartu Riwayat Upload -->
+  <div class="card" id="historyCard" style="display: none;">
+    <div class="history-header">
+      <h2>🕒 Riwayat Upload</h2>
+      <button type="button" class="btn-clear" id="btnClearHistory">Hapus</button>
+    </div>
+    <ul class="history-list" id="historyList"></ul>
+  </div>
+
+  <script>
+    // Ganti dengan URL Web App dari Google Apps Script Anda
+    const SCRIPT_URL = 'URL_WEB_APP_APPS_SCRIPT_ANDA';
+
+    // Pengaturan kompresi & riwayat
+    const MAX_WIDTH = 1280;
+    const JPEG_QUALITY = 0.75;
+    const HISTORY_KEY = 'satset_upload_history';
+    const MAX_HISTORY = 20;
+
+    const kategoriSelect = document.getElementById('kategori');
+    const keteranganInput = document.getElementById('keterangan');
+    const inputFoto = document.getElementById('inputFoto');
+    const preview = document.getElementById('preview');
+    const infoUkuran = document.getElementById('infoUkuran');
+    const statusBox = document.getElementById('status');
+    const historyCard = document.getElementById('historyCard');
+    const historyList = document.getElementById('historyList');
+    const btnClearHistory = document.getElementById('btnClearHistory');
+
+    // Tampilkan riwayat saat halaman pertama kali dibuka
+    renderRiwayat();
+
+    btnClearHistory.addEventListener('click', function() {
+      if (confirm('Hapus semua daftar riwayat upload dari perangkat ini? (File di Google Drive tetap aman)')) {
+        localStorage.removeItem(HISTORY_KEY);
+        renderRiwayat();
+      }
+    });
+
+    inputFoto.addEventListener('change', async function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      statusBox.className = 'loading';
+      statusBox.innerHTML = '⚙️ Mengompresi foto...';
+      infoUkuran.style.display = 'none';
+
+      try {
+        const hasil = await kompresFoto(file, MAX_WIDTH, JPEG_QUALITY);
+
+        preview.src = hasil.base64;
+        preview.style.display = 'block';
+
+        const ukuranAsliKB = (file.size / 1024).toFixed(0);
+        const ukuranBaruKB = (hasil.size / 1024).toFixed(0);
+        infoUkuran.innerHTML = `Ukuran: ${ukuranAsliKB} KB → <strong>${ukuranBaruKB} KB</strong>`;
+        infoUkuran.style.display = 'block';
+
+        await uploadOtomatis(hasil.base64);
+      } catch (err) {
+        statusBox.className = 'error';
+        statusBox.innerHTML = '❌ Gagal memproses foto: ' + err.message;
+      } finally {
+        inputFoto.value = '';
+      }
+    });
+
+    function kompresFoto(file, maxSize, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Tidak dapat membaca file.'));
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+          img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              }
+            } else {
+              if (height > maxSize) {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const base64 = canvas.toDataURL('image/jpeg', quality);
+            const base64Length = base64.length - 'data:image/jpeg;base64,'.length;
+            const estimatedBytes = Math.round((base64Length * 3) / 4);
+
+            resolve({ base64, size: estimatedBytes });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function buatNamaFile(keterangan) {
+      const now = new Date();
+      const tgl = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0') + '_' +
+        String(now.getHours()).padStart(2, '0') + '-' +
+        String(now.getMinutes()).padStart(2, '0') + '-' +
+        String(now.getSeconds()).padStart(2, '0');
+
+      const bersih = keterangan.trim().replace(/[^a-zA-Z0-9\s-_]/g, '').replace(/\s+/g, '_');
+      return bersih ? `${tgl}_${bersih}.jpg` : `${tgl}_SatSet.jpg`;
+    }
+
+    function simpanRiwayat(item) {
+      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      riwayat.unshift(item); // Tambahkan ke urutan paling atas
+      if (riwayat.length > MAX_HISTORY) {
+        riwayat.length = MAX_HISTORY;
+      }
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(riwayat));
+      renderRiwayat();
+    }
+
+    function renderRiwayat() {
+      const riwayat = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      if (riwayat.length === 0) {
+        historyCard.style.display = 'none';
+        return;
+      }
+
+      historyCard.style.display = 'block';
+      historyList.innerHTML = riwayat.map(item => `
+        <li class="history-item">
+          <div class="history-info">
+            <div class="history-name" title="${item.name}">${item.name}</div>
+            <div class="history-meta">${item.folder} • ${item.time}</div>
+          </div>
+          <a href="${item.url}" target="_blank" class="history-link">Buka</a>
+        </li>
+      `).join('');
+    }
+
+    async function uploadOtomatis(base64Image) {
+      const kategori = kategoriSelect.value;
+      const keterangan = keteranganInput.value;
+      const fileName = buatNamaFile(keterangan);
+
+      statusBox.className = 'loading';
+      statusBox.innerHTML = `⏳ Mengunggah ke folder <strong>${kategori}</strong>...`;
+
+      const payload = {
+        image: base64Image,
+        mimeType: 'image/jpeg',
+        category: kategori,
+        fileName: fileName
+      };
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          statusBox.className = 'success';
+          statusBox.innerHTML = `✅ Tersimpan di <strong>${result.folder}</strong><br><small>${result.name}</small><a href="${result.url}" target="_blank" class="link-drive">Buka di Google Drive</a>`;
+          
+          // Simpan ke riwayat upload
+          const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+          simpanRiwayat({
+            name: result.name,
+            folder: result.folder,
+            url: result.url,
+            time: waktu
+          });
+
+          keteranganInput.value = '';
+        } else {
+          throw new Error(result.message);
+        }
+      } catch (err) {
+        statusBox.className = 'error';
+        statusBox.innerHTML = '❌ Gagal mengunggah: ' + err.message;
+      }
+    }
+  </script>
+
+</body>
+</html>
